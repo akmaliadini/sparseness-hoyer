@@ -70,9 +70,17 @@ For every $`y \in \mathbb{R}^n \setminus \lbrace 0 \rbrace`$ and every $`s \in [
 2. **Thresholded regime ($`m < r^2 < n`$):**\
    There exists a **unique** threshold $`\mu^* < M`$ such that $`q^* := (a - \mu^* \mathbf{1})_+`$ satisfies $`\|q^*\|_1 / \|q^*\|_2 = r`$ and has support size $`k = |\mathrm{supp}(q^*)| > r^2`$. The optimal magnitude vector $`|z^*|`$ is **unique** and given by:
 
-   ```math
-   u^* = \frac{q^*}{\|q^*\|_2}, \qquad t^* = a^\top u^*, \qquad |z^*| = (a^\top u^*)\, u^*
-   ```
+```math
+u^{\ast} = \frac{q^{\ast}}{\|q^{\ast}\|_2}
+```
+
+```math
+t^{\ast} = a^\top u^{\ast}
+```
+
+```math
+|z^{\ast}| = (a^\top u^{\ast}) u^{\ast}
+```
 
    (Note: $`z^*`$ itself is unique unless $`\mu^* < 0`$ and at least one coordinate has $`y_i = 0`$, in which case $`z_i^* = \pm t^* u_i^*`$ are both globally optimal.)
 
@@ -103,7 +111,11 @@ Consequently, any $`u^* \in U`$ and $`\mu^* \le M`$ that achieve equality $`a^\t
 Take $`\mu = M`$, so $`q(M) = 0`$ and $`F(M) = M r`$. Thus $`a^\top u \le M r`$ for all $`u \in U`$, with equality if and only if $`u_i = 0`$ whenever $`a_i < M`$, i.e., $`\mathrm{supp}(u) \subseteq T`$. Because $`m = |T| \ge r^2 \ge 1`$, an explicit point $`u^* \in U`$ supported on $`T`$ is given on $`T`$ (ordering $`T = \lbrace i_1, \dots, i_m \rbrace`$) by:
 
 ```math
-u_{i_1}^* = \frac{r + \sqrt{(m - 1)(m - r^2)}}{m}, \qquad u_{i_2}^* = \dots = u_{i_m}^* = \frac{r - u_{i_1}^*}{m - 1}
+u_{i_1}^{\ast} = \frac{r + \sqrt{(m - 1)(m - r^2)}}{m}
+```
+
+```math
+u_{i_2}^{\ast} = \dots = u_{i_m}^{\ast} = \frac{r - u_{i_1}^{\ast}}{m - 1}
 ```
 
 and $`u_i^* = 0`$ for $`i \notin T`$ (when $`m = 1`$, $`r = 1`$ and $`u_{i_1}^* = 1`$). Direct algebra confirms $`u^* \ge 0`$, $`\sum_{j=1}^m u_{i_j}^* = r`$, and $`\sum_{j=1}^m (u_{i_j}^*)^2 = 1`$, while $`a^\top u^* = M r = F(M) > 0`$.
@@ -187,9 +199,9 @@ Take the first $`k > \max(m, r^2)`$ with $`\tau_k \le g_{k+1}`$, or $`k = n`$. T
 1. **Cancellation-Free $`k - r^2`$ for Tiny Sparsity ($`s \to 0^+`$):**\
    When $`s \approx 10^{-16}`$, $`r = \sqrt{n} - s(\sqrt{n} - 1)`$ is within machine epsilon of $`\sqrt{n}`$, so computing $`n - r^2`$ directly loses all significant digits (and can even round to $`\le 0`$). Factoring algebraically via $`\sqrt{n} - r = s(\sqrt{n} - 1)`$ avoids cancellation completely:
 
-   ```math
-   D := n - r^2 = (\sqrt{n} - r)(\sqrt{n} + r) = s(\sqrt{n} - 1)(\sqrt{n} + r) > 0
-   ```
+```math
+D := n - r^2 = (\sqrt{n} - r)(\sqrt{n} + r) = s(\sqrt{n} - 1)(\sqrt{n} + r) > 0
+```
 
    For any $`k`$, $`k - r^2`$ is then computed without catastrophic cancellation as $`(k - n) + D`$.
 
@@ -202,9 +214,13 @@ Take the first $`k > \max(m, r^2)`$ with $`\tau_k \le g_{k+1}`$, or $`k = n`$. T
 4. **Canonical Top-Tie Representative ($`m \ge r^2`$):**\
    When $`m \ge r^2`$, Theorem 1 (Step 2) gives an explicit closed-form maximizer $`u^* \in U`$ supported on $`T`$:
 
-   ```math
-   u_{i_1}^* = \frac{r + \sqrt{(m - 1)(m - r^2)}}{m}, \qquad u_{i_2}^* = \dots = u_{i_m}^* = \frac{r - u_{i_1}^*}{m - 1}
-   ```
+```math
+u_{i_1}^{\ast} = \frac{r + \sqrt{(m - 1)(m - r^2)}}{m}
+```
+
+```math
+u_{i_2}^{\ast} = \dots = u_{i_m}^{\ast} = \frac{r - u_{i_1}^{\ast}}{m - 1}
+```
 
    for $`m > 1`$, and $`u_{i_1}^* = 1`$ for $`m = 1`$.
 
@@ -230,12 +246,12 @@ For $`y = [1, 2, 3]^\top`$ ($`n = 3`$, $`\sqrt{3} \approx 1.73205081`$, $`M = 3`
 Exact algorithms for Hoyer-type $`\ell_1 / \ell_2`$ projections are well established in the sparse matrix factorization and dictionary learning literature:
 
 * **Hoyer (2004):** Introduced the $`\ell_1/\ell_2`$ sparseness measure for Non-negative Matrix Factorization (NMF) and gave an iterative alternating projection algorithm onto the intersection of $`\ell_1`$ and $`\ell_2`$ spheres (*Journal of Machine Learning Research*, 5:1457–1469).
-* **Potluru, Plis, Le Roux, Pearlmutter, Calhoun, & Hayes (2013):** *Block Coordinate Descent for Sparse NMF* (`arXiv:1301.3527`) — gave an exact sort-based $`\mathcal{O}(n \log n)`$ Euclidean projection onto the Hoyer sparseness constraint by evaluating sorted candidate support sizes.
-* **Thom & Palm (2013):** *Sparse Activity and Sparse Connectivity in Supervised Learning* (*Journal of Machine Learning Research*, 14:1091–1143) — established exact properties and algorithms for Hoyer sparseness projections in neural learning.
+* **Potluru, Plis, Le Roux, Pearlmutter, Calhoun, & Hayes (2013):** *Block Coordinate Descent for Sparse NMF* (`arXiv:1301.3527`) that gave an exact sort-based $`\mathcal{O}(n \log n)`$ Euclidean projection onto the Hoyer sparseness constraint by evaluating sorted candidate support sizes.
+* **Thom & Palm (2013):** *Sparse Activity and Sparse Connectivity in Supervised Learning* (*Journal of Machine Learning Research*, 14:1091–1143) that established exact properties and algorithms for Hoyer sparseness projections in neural learning.
 * **Thom, Rapp, & Palm (2015):** *Efficient Dictionary Learning with Sparseness-Enforcing Projections* (*International Journal of Computer Vision*, 114(2):168–194).
 * **Thom & Palm (2013):** *Efficient Sparseness-Enforcing Projections* (`arXiv:1303.5259`), linear-time and constant-space algorithms.
 * **Liu, Wang and Song (2020):** *Projections onto the Intersection of a One-Norm Ball or Sphere and a Two-Norm Ball or Sphere* (*J Optim Theory Appl **187***, 520-534).
-* **Ohib, Gillis, Dalmasso, Shah, Potluru, & Plis (2022):** *Explicit Group Sparse Projection with Applications to Deep Learning and NMF* (*Transactions on Machine Learning Research*, `arXiv:1912.03896`) — generalized Hoyer sparseness to *group* sparsity across multiple vectors simultaneously via a shared Lagrange multiplier solved with Newton's method.
+* **Ohib, Gillis, Dalmasso, Shah, Potluru, & Plis (2022):** *Explicit Group Sparse Projection with Applications to Deep Learning and NMF* (*Transactions on Machine Learning Research*, `arXiv:1912.03896`) that generalized Hoyer sparseness to *group* sparsity across multiple vectors simultaneously via a shared Lagrange multiplier solved with Newton's method.
 
 As noted in Corollary 1, the free-scale projection onto $`\mathcal{C}_s`$ reduces directly to the fixed-norm projection onto $`U`$ followed by rescaling by $`a^\top u^*`$. 
 The soft-thresholding representations is known (Thom, Rapp & Palm, 2015). What this note offers is a simple, self-contained proof of the projection characterization via the dual upper bound that also characterizes all minimizers in tied cases $`F(\mu)`$ together with a scale-normalized $`\mathcal{O}(n \log n)`$ implementation (linear-time methods exist, see above).
@@ -449,4 +465,20 @@ if __name__ == "__main__":
         assert abs(hoyer_sparsity(z_out) - s_rand) < 1e-11
         assert _dual_certificate_gap(vals, s_rand, z_out) < 1e-10
     print("All feasibility and dual optimality assertions passed.")
+```
+Result:
+```python
+Tiny s=1e-16       -> h(z*)=0.000000000000, |err|=4.36e-16
+Tiny s=1e-12       -> h(z*)=0.000000000001, |err|=4.13e-17
+Huge 1e308         -> h(z*)=0.050000000000, |err|=9.71e-17
+Subnormal-near     -> h(z*)=0.050000000000, |err|=3.96e-16
+Near-tie           -> h(z*)=0.275473900000, |err|=1.11e-16
+Offset 1e8         -> h(z*)=0.500000000000, |err|=0.00e+00
+Offset 1e12        -> h(z*)=0.500000000000, |err|=0.00e+00
+Uniform tie m=3    -> h(z*)=0.500000000000, |err|=2.78e-16
+Partial tie m=3    -> h(z*)=0.600000000000, |err|=1.11e-16
+Zero-entry neg mu  -> h(z*)=0.100000000000, |err|=1.53e-16
+Boundary s=0       -> h(z*)=0.000000000000, |err|=0.00e+00
+Boundary s=1       -> h(z*)=1.000000000000, |err|=0.00e+00
+All feasibility and dual optimality assertions passed.
 ```
